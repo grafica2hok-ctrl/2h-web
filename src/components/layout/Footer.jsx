@@ -86,21 +86,21 @@ export default function Footer() {
 
             <div className="mt-5 space-y-4 text-sm text-slate-300">
               <a
-                href="https://wa.me/3816629047"
+                href="https://wa.me/3816573301"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-start gap-3 transition hover:text-white"
               >
                 <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-                <span>WhatsApp: +54 9 381 662-9047</span>
+                <span>WhatsApp: +54 9 381 657-3301</span>
               </a>
 
               <a
-                href="tel:+5493816629047"
+                href="tel:+5493816573301"
                 className="flex items-start gap-3 transition hover:text-white"
               >
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-orange-400" />
-                <span>Teléfono: +54 381 662-9047</span>
+                <span>Teléfono: +54 381 657-3301</span>
               </a>
 
               <a
@@ -144,13 +144,13 @@ export default function Footer() {
           <FooterColumn title="Canales">
             <FooterTextLink
               source="footer_whatsapp"
-              href="https://wa.me/3816629047"
+              href="https://wa.me/3816573301"
               external
             >
               Consultar por WhatsApp
             </FooterTextLink>
 
-            <FooterTextLink href="tel:+5493816629047">Llamar ahora</FooterTextLink>
+            <FooterTextLink href="tel:+5493816573301">Llamar ahora</FooterTextLink>
 
             <FooterTextLink href="mailto:fotocopias2h@gmail.com">
               Enviar email

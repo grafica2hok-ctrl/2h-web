@@ -1,11 +1,43 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, BadgeCheck } from 'lucide-react'
 import WhatsAppButton from '../ui/WhatsAppButton'
 
-const heroImage =
-  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80'
+const heroSlides = [
+  {
+    src: '/hero/hero-1.png',
+    alt: 'Inicio de colocación de cartel gigante Samsung en fachada comercial',
+    tag: 'Inicio del montaje',
+    description:
+      'Comenzamos la instalación de un cartel gigante para Samsung, cuidando cada detalle desde la estructura inicial.',
+  },
+  {
+    src: '/hero/hero-2.png',
+    alt: 'Proceso de instalación de cartel gigante Samsung con avance de montaje',
+    tag: 'Trabajo en proceso',
+    description:
+      'Mostramos el avance real del montaje para reflejar capacidad de ejecución, prolijidad y trabajo profesional.',
+  },
+  {
+    src: '/hero/hero-3.png',
+    alt: 'Cartel gigante Samsung terminado e instalado correctamente',
+    tag: 'Resultado final',
+    description:
+      'El trabajo terminado refuerza presencia de marca, impacto visual y una instalación pensada para destacar.',
+  },
+]
 
 export default function HeroSection() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
+    }, 4500)
+
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <section id="inicio" className="overflow-hidden bg-slate-50">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:grid-rows-[auto_auto_auto] lg:items-stretch lg:gap-x-10 lg:gap-y-6 lg:px-8 lg:pb-20 lg:pt-14">
@@ -17,18 +49,18 @@ export default function HeroSection() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700 sm:px-4 sm:py-2 sm:text-xs">
             <BadgeCheck size={15} />
-            Impresión comercial · cartelería · personalizados
+            Cartelería · impresión · personalizados
           </div>
 
           <div className="space-y-3.5 sm:space-y-4">
             <h1 className="max-w-2xl text-[36px] font-bold leading-[1.02] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Ayudamos a que tu marca se vea más profesional.
+              Hacemos que tu negocio se vea más profesional.
             </h1>
 
             <p className="max-w-xl text-[15px] leading-6 text-slate-600 sm:text-lg sm:leading-7">
-              En 2H Impresiones producimos cartelería, piezas gráficas y
+              En 2H Impresiones realizamos cartelería, piezas gráficas y
               productos personalizados para negocios, empresas y emprendedores
-              que necesitan vender con una imagen más profesional.
+              que quieren mostrar una imagen más profesional.
             </p>
           </div>
         </motion.div>
@@ -43,21 +75,46 @@ export default function HeroSection() {
           <div className="absolute -bottom-6 right-0 hidden h-28 w-28 rounded-full bg-sky-100 blur-3xl lg:block" />
 
           <div className="relative h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl shadow-slate-200/70 sm:rounded-[30px]">
-            <img
-              src={heroImage}
-              alt="Productos gráficos e impresión profesional"
-              className="h-[320px] w-full object-cover sm:h-[430px] lg:h-full"
-            />
+            <div className="relative h-[320px] w-full sm:h-[430px] lg:h-full">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={heroSlides[currentSlide].src}
+                  src={heroSlides[currentSlide].src}
+                  alt={heroSlides[currentSlide].alt}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.8 }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
 
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-4 sm:p-6">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-4 sm:p-6">
               <div className="max-w-sm rounded-[22px] border border-white/10 bg-white/10 p-3.5 backdrop-blur-md sm:rounded-[24px] sm:p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300 sm:text-xs">
-                  Caso destacado
+                  {heroSlides[currentSlide].tag}
                 </p>
+
                 <p className="mt-2 text-sm leading-6 text-white sm:text-base">
-                  Acá vamos a mostrar una imagen real de cliente para reforzar
-                  confianza, nivel visual y calidad de trabajo.
+                  {heroSlides[currentSlide].description}
                 </p>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2">
+                {heroSlides.map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setCurrentSlide(index)}
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      index === currentSlide
+                        ? 'w-7 bg-white'
+                        : 'w-2.5 bg-white/45 hover:bg-white/70'
+                    }`}
+                    aria-label={`Ir al slide ${index + 1}`}
+                  />
+                ))}
               </div>
             </div>
           </div>

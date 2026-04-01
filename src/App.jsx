@@ -16,10 +16,10 @@ export default function App() {
 
       <main>
         <HeroSection />
-        <TrustSection />
         <ProductsSection />
+        <TrustSection />
         <CategoriesSection />
-        <BenefitsSection />
+        
         <FinalCtaSection />
       </main>
 

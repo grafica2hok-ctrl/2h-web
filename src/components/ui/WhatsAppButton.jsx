@@ -13,7 +13,7 @@ export default function WhatsAppButton({
   source = 'generic_whatsapp',
   label,
 }) {
-  const href = `https://wa.me/3816629047?text=${encodeURIComponent(message)}`
+  const href = `https://wa.me/3816573301?text=${encodeURIComponent(message)}`
 
   const baseClasses =
     'inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold leading-none transition-all duration-300 sm:min-h-[52px]'

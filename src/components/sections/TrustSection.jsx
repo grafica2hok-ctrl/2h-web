@@ -13,19 +13,19 @@ const brands = [
   },
   {
     name: 'PedidosYa',
-    logo: '/brands/pedidosya.png',
+    logo: '/brands/burgerking.svg',
     alt: 'Logo de PedidosYa',
   },
   {
     name: 'Personal',
-    logo: '/brands/personal.svg',
+    logo: '/brands/rapipago.svg',
     alt: 'Logo de Personal',
   },
 ]
 
 export default function TrustSection() {
   return (
-    <section className="border-y border-slate-200 bg-white py-14 sm:py-16">
+    <section className="border-y border-slate-200 bg-slate-50 py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -44,12 +44,12 @@ export default function TrustSection() {
             </h2>
           </div>
 
-          <div className="rounded-[28px] border border-slate-200 bg-slate-50 px-4 py-5 sm:px-6 sm:py-6">
+          <div className="rounded-[28px] border border-slate-200 bg-white px-4 py-5 sm:px-6 sm:py-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {brands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="flex min-h-[86px] items-center justify-center rounded-[22px] border border-slate-200 bg-white px-5 py-4"
+                  className="flex min-h-[86px] items-center justify-center rounded-[22px] border border-slate-200 bg-slate-50 px-5 py-4"
                 >
                   <img
                     src={brand.logo}

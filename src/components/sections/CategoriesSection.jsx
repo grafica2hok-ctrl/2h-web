@@ -28,7 +28,7 @@ export default function CategoriesSection() {
           />
         </motion.div>
 
-        <div className="mt-8 grid gap-3.5 sm:mt-10 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3.5 sm:mt-10 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category, index) => {
             const Icon = iconMap[category.icon]
 

@@ -11,12 +11,7 @@ export const categories = [
       'Realizamos cartelería, lonas, vinilos y piezas visuales para negocios que necesitan más presencia en su espacio o promoción.',
     icon: 'store',
   },
-  {
-    title: 'Productos promocionales',
-    description:
-      'Merchandising y productos promocionales para empresas, marcas y campañas que necesitan más presencia.',
-    icon: 'shopping',
-  },
+  
   {
     title: 'Productos personalizados',
     description:

@@ -5,7 +5,7 @@ const DEFAULT_MESSAGE =
   'Hola, quiero consultar por sus productos y pedir un presupuesto.'
 
 export default function FloatingWhatsApp() {
-  const href = `https://wa.me/3816629047?text=${encodeURIComponent(DEFAULT_MESSAGE)}`
+  const href = `https://wa.me/3816573301?text=${encodeURIComponent(DEFAULT_MESSAGE)}`
 
   const handleClick = () => {
     markWhatsAppIntent()
