@@ -12,20 +12,20 @@ const brands = [
     alt: 'Logo de Pago Fácil',
   },
   {
-    name: 'PedidosYa',
+    name: 'Burger King',
     logo: '/brands/burgerking.svg',
-    alt: 'Logo de PedidosYa',
+    alt: 'Logo de Burger King',
   },
   {
-    name: 'Personal',
+    name: 'RapiPago',
     logo: '/brands/rapipago.svg',
-    alt: 'Logo de Personal',
+    alt: 'Logo de RapiPago',
   },
 ]
 
 export default function TrustSection() {
   return (
-    <section className="border-y border-slate-200 bg-slate-50 py-14 sm:py-16">
+    <section className="border-y border-slate-200 bg-slate-50 py-14 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/40 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -35,21 +35,21 @@ export default function TrustSection() {
           className="space-y-8"
         >
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
               Confianza
             </p>
 
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               Marcas que ya confiaron en 2H Impresiones
             </h2>
           </div>
 
-          <div className="rounded-[28px] border border-slate-200 bg-white px-4 py-5 sm:px-6 sm:py-6">
+          <div className="rounded-[28px] border border-slate-200 bg-white px-4 py-5 dark:border-slate-800 dark:bg-slate-900 sm:px-6 sm:py-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {brands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="flex min-h-[86px] items-center justify-center rounded-[22px] border border-slate-200 bg-slate-50 px-5 py-4"
+                  className="flex min-h-[86px] items-center justify-center rounded-[22px] border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-950/70"
                 >
                   <img
                     src={brand.logo}

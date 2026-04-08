@@ -22,9 +22,9 @@ export default function WhatsAppButton({
     primary:
       'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 hover:bg-emerald-600',
     secondary:
-      'border border-slate-300 bg-white text-slate-900 hover:bg-slate-100',
+      'border border-slate-300 bg-white text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800',
     dark:
-      'bg-slate-900 text-white shadow-lg shadow-slate-900/15 hover:-translate-y-0.5 hover:bg-slate-800',
+      'bg-slate-900 text-white shadow-lg shadow-slate-900/15 hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:shadow-slate-100/10 dark:hover:bg-white',
   }
 
   const handleClick = () => {

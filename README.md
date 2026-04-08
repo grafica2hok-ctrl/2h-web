@@ -1,16 +1,51 @@
-# React + Vite
+# 2H Impresiones Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing comercial desarrollada con React + Vite para 2H Impresiones.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 8
+- Tailwind CSS 4
+- Framer Motion
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
+## Variables de entorno
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Crear un archivo `.env.local` con:
+
+```bash
+VITE_GAS_WEBAPP_URL=https://script.google.com/macros/s/TU_WEBAPP_ID/exec
+```
+
+## Estructura clave
+
+- `src/components/sections`: secciones de la landing
+- `src/components/layout`: header y footer
+- `src/components/ui`: componentes reutilizables
+- `src/lib/tracking.js`: eventos y tracking
+- `public/`: assets estáticos, sitemap y robots
+
+## SEO implementado
+
+- Meta description
+- Open Graph y Twitter Cards
+- Canonical
+- JSON-LD de Organization + Store
+- `robots.txt`
+- `sitemap.xml`
+- `site.webmanifest`
+
+## Notas
+
+- La web hoy funciona como landing de captación hacia WhatsApp.
+- Antes de desplegar, validar metadata y schema con Google Rich Results Test y Search Console.
+- Si se publican nuevas secciones o URLs, actualizar el `sitemap.xml`.

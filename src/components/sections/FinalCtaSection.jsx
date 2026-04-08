@@ -79,17 +79,17 @@ export default function FinalCtaSection() {
   }, [])
 
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-white py-16 transition-colors duration-300 dark:bg-slate-950 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60 sm:rounded-[34px]"
+          className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30 sm:rounded-[34px]"
         >
           <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative border-b border-slate-200 bg-slate-100 lg:border-b-0 lg:border-r">
+            <div className="relative border-b border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950 lg:border-b-0 lg:border-r">
               <div className="relative h-[320px] sm:h-[430px] lg:h-full lg:min-h-[520px]">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -129,7 +129,7 @@ export default function FinalCtaSection() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Imagen anterior"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:h-11 sm:w-11"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 sm:h-11 sm:w-11"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -138,7 +138,7 @@ export default function FinalCtaSection() {
                     type="button"
                     onClick={goNext}
                     aria-label="Imagen siguiente"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:h-11 sm:w-11"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 sm:h-11 sm:w-11"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -151,28 +151,28 @@ export default function FinalCtaSection() {
               </div>
             </div>
 
-            <div className="flex items-center bg-slate-50 px-5 py-6 sm:px-8 lg:px-10 lg:py-10">
+            <div className="flex items-center bg-slate-50 px-5 py-6 dark:bg-slate-900 sm:px-8 lg:px-10 lg:py-10">
               <div className="w-full">
-                <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700 sm:px-4 sm:py-2 sm:text-xs">
+                <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300 sm:px-4 sm:py-2 sm:text-xs">
                   Atención y presupuesto por WhatsApp
                 </span>
 
-                <h2 className="mt-4 text-[28px] font-bold leading-[1.08] tracking-tight text-slate-900 sm:mt-5 sm:text-4xl">
+                <h2 className="mt-4 text-[28px] font-bold leading-[1.08] tracking-tight text-slate-900 dark:text-slate-100 sm:mt-5 sm:text-4xl">
                   Contanos qué necesitás y te ayudamos a cotizar la opción más conveniente.
                 </h2>
 
-                <p className="mt-3.5 text-[15px] leading-6 text-slate-600 sm:mt-4 sm:text-base sm:leading-7">
+                <p className="mt-3.5 text-[15px] leading-6 text-slate-600 dark:text-slate-400 sm:mt-4 sm:text-base sm:leading-7">
                   Te asesoramos por WhatsApp para ayudarte a elegir el producto,
                   material y terminación más conveniente según tu idea, cantidad
                   y presupuesto.
                 </p>
 
-                <div className="mt-6 rounded-[26px] border border-slate-200 bg-white p-4 sm:mt-8 sm:rounded-[28px] sm:p-6">
-                  <p className="text-sm font-semibold text-slate-900">
+                <div className="mt-6 rounded-[26px] border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 sm:mt-8 sm:rounded-[28px] sm:p-6">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Mensaje para WhatsApp
                   </p>
 
-                  <div className="mt-3 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 shadow-sm sm:mt-4">
+                  <div className="mt-3 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 shadow-sm dark:bg-slate-900 dark:text-slate-300 sm:mt-4">
                     Hola, quiero contarles qué necesito y recibir asesoramiento
                     para cotizar la opción más conveniente.
                   </div>
@@ -185,7 +185,7 @@ export default function FinalCtaSection() {
                     Pedir presupuesto por WhatsApp
                   </WhatsAppButton>
 
-                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                  <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
                     Centralizamos la atención por WhatsApp para responder con
                     más orden, claridad y rapidez en cada consulta.
                   </p>

@@ -41,12 +41,12 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative mt-10 bg-black text-white">
+    <footer className="relative mt-10 bg-black text-white dark:border-t dark:border-slate-800 dark:bg-slate-950">
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="Volver arriba"
-        className="absolute left-1/2 top-0 z-20 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-amber-300 text-white shadow-2xl shadow-amber-400/30 transition-all duration-300 hover:scale-105 hover:bg-amber-300 hover:text-black cursor-pointer"
+        className="absolute left-1/2 top-0 z-20 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center rounded-full bg-amber-300 text-white shadow-2xl shadow-amber-400/30 transition-all duration-300 hover:scale-105 hover:bg-amber-300 hover:text-black"
       >
         <ChevronUp size={22} strokeWidth={2.5} />
         <span className="mt-1 text-lg font-bold leading-none">Arriba</span>
@@ -142,11 +142,7 @@ export default function Footer() {
           </FooterColumn>
 
           <FooterColumn title="Canales">
-            <FooterTextLink
-              source="footer_whatsapp"
-              href="https://wa.me/3816573301"
-              external
-            >
+            <FooterTextLink href="https://wa.me/3816573301" external>
               Consultar por WhatsApp
             </FooterTextLink>
 
@@ -157,7 +153,7 @@ export default function Footer() {
             </FooterTextLink>
 
             <FooterTextLink
-              href="https://www.google.com/maps/search/?api=1&query=Lamadrid+500+San+Miguel+de+Tucuman"
+              href="https://www.google.com/maps/search/?api=1&query=Lamadrid+511+San+Miguel+de+Tucuman"
               external
             >
               Ver ubicación
@@ -182,47 +178,38 @@ export default function Footer() {
             </p>
 
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://www.instagram.com/2h.impresiones/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-white/20 hover:bg-white/10"
-              >
-                <img
-                  src="/social/instagram.svg"
-                  alt=""
-                  className="h-5 w-5 object-contain"
-                />
-              </a>
-
-              <a
-                href="https://www.facebook.com/profile.php?id=61588361639551"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-white/20 hover:bg-white/10"
-              >
-                <img
-                  src="/social/facebook.svg"
-                  alt=""
-                  className="h-5 w-5 object-contain"
-                />
-              </a>
-
-              <a
-                href="https://www.tiktok.com/@2himpresiones"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikTok"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-white/20 hover:bg-white/10"
-              >
-                <img
-                  src="/social/tiktok.svg"
-                  alt=""
-                  className="h-5 w-5 object-contain"
-                />
-              </a>
+              {[
+                {
+                  href: 'https://www.instagram.com/2h.impresiones/',
+                  label: 'Instagram',
+                  icon: '/social/instagram.svg',
+                },
+                {
+                  href: 'https://www.facebook.com/profile.php?id=61588361639551',
+                  label: 'Facebook',
+                  icon: '/social/facebook.svg',
+                },
+                {
+                  href: 'https://www.tiktok.com/@2himpresiones',
+                  label: 'TikTok',
+                  icon: '/social/tiktok.svg',
+                },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-white/20 hover:bg-white/10"
+                >
+                  <img
+                    src={social.icon}
+                    alt=""
+                    className="h-5 w-5 object-contain"
+                  />
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -239,7 +226,6 @@ export default function Footer() {
 
         <div className="mt-8 flex gap-3 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-center">
           <p>© 2026 2H Impresiones. Todos los derechos reservados.</p>
-          
         </div>
       </div>
     </footer>
